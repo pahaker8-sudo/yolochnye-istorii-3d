@@ -44,8 +44,8 @@ var delivery=(function(){
  var root=location.pathname.split('/')[1]
  var repo=fixedRepo||(owner&&/^[\w.-]+$/.test(root)?owner[1]+'/'+root:'')
  var branch='main',preferred='',cache=Object.create(null)
- var checks={"three.min.js":"FwxnifQyF8lrMXD0tC+v4TXef3zUhJekIY+XV+4dSfo=","winter-quiet.js":"+CZ1D3VSbBia2WoTCHPGo4vch4Ld/qaAboqp/ijEwXI=","previews.json":"+PUl+Ot/y+68rjvNx/ZI1M1a3xrXfx+Iv0FBaV9nlaQ="}
- var sizes={"bark_brown_02.webp":300906,"cover.jpg":122814,"red_brick_03.webp":331062,"three.min.js":669884,"toy0.jpg":323044,"toy1.jpg":345975,"toy10.jpg":333961,"toy11.jpg":160012,"toy12.jpg":154126,"toy13.jpg":65990,"toy2.jpg":338411,"toy3.jpg":382287,"toy4.jpg":345045,"toy5.jpg":421212,"toy6.jpg":425051,"toy7.jpg":460842,"toy8.jpg":500468,"toy9.jpg":387674,"view0.webp":121898,"view1.webp":80726,"view2.webp":126700,"view3.webp":106830,"view4.webp":128330,"view5.webp":95956,"view6.webp":106336,"winter-quiet.js":607815,"wood_floor_deck.webp":231898,"wood_table_001.webp":142848,"previews.json":186358}
+ var checks={"three.min.js":"FwxnifQyF8lrMXD0tC+v4TXef3zUhJekIY+XV+4dSfo=","winter-finale.js":"8IWtkNi3GIAsILH1jltrWEnSHGm3KA/sBGHiYPg/jbw=","previews.json":"+PUl+Ot/y+68rjvNx/ZI1M1a3xrXfx+Iv0FBaV9nlaQ="}
+ var sizes={"bark_brown_02.webp":300906,"cover.jpg":122814,"red_brick_03.webp":331062,"three.min.js":669884,"toy0.jpg":323044,"toy1.jpg":345975,"toy10.jpg":333961,"toy11.jpg":160012,"toy12.jpg":154126,"toy13.jpg":65990,"toy2.jpg":338411,"toy3.jpg":382287,"toy4.jpg":345045,"toy5.jpg":421212,"toy6.jpg":425051,"toy7.jpg":460842,"toy8.jpg":500468,"toy9.jpg":387674,"view0.webp":121898,"view1.webp":80726,"view2.webp":126700,"view3.webp":106830,"view4.webp":128330,"view5.webp":95956,"view6.webp":106336,"winter-finale.js":725526,"wood_floor_deck.webp":231898,"wood_table_001.webp":142848,"previews.json":186358}
  var previews=null
  function routes(name){
   var sources=['./']
@@ -126,7 +126,7 @@ var delivery=(function(){
   function load(name){
    return download(name,function(){update(count,true)}).then(function(bytes){update(++count,false);return decode(bytes)})
   }
-  var scripts=Promise.all([load('three.min.js'),load('winter-quiet.js')])
+  var scripts=Promise.all([load('three.min.js'),load('winter-finale.js')])
   small().catch(function(){})
   return scripts.then(function(code){
    for(var i=0;i<code.length;i++){
@@ -280,7 +280,7 @@ var workshop=(function(){
   }
  },true)
  addEventListener('error',function(e){
-  if(!ready&&!failed&&(!e.filename||e.filename===location.href||/winter-quiet\.js|three\.min\.js/.test(e.filename)))fallback()
+  if(!ready&&!failed&&(!e.filename||e.filename===location.href||/winter-finale\.js|three\.min\.js/.test(e.filename)))fallback()
  })
  return {start:start,firstFrame:firstFrame,fail:fallback,failed:function(){return failed},playing:function(){return panel.hidden}}
 })()
