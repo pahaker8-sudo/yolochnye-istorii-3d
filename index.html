@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Зайдите в новогоднюю 3D-мастерскую, раскрасьте игрушки и нарядите ёлку."><meta property="og:title" content="Ёлочные истории. Тайна мастерской"><meta property="og:description" content="Разгадайте тайну мастерской, зажгите свет на поляне и помогите Деду Морозу оставить подарки, пока дети спят."><meta property="og:type" content="website"><meta property="og:image" content="https://pahaker8-sudo.github.io/yolochnye-istorii-3d/cover.jpg"><meta property="og:url" content="https://pahaker8-sudo.github.io/yolochnye-istorii-3d/"><meta name="theme-color" content="#10382e"><link rel="icon" href="data:,"><title>Ёлочные истории. Тайна мастерской</title>
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Зайдите в новогоднюю 3D-мастерскую, раскрасьте игрушки и нарядите ёлку."><meta property="og:title" content="Ёлочные истории. Тайна мастерской"><meta property="og:description" content="Разгадайте тайну мастерской, зажгите свет на поляне и помогите Деду Морозу оставить подарки, пока дети спят."><meta property="og:type" content="website"><meta property="og:image" content="https://pahaker8-sudo.github.io/yolochnye-istorii-3d/cover.jpg"><meta property="og:url" content="https://pahaker8-sudo.github.io/yolochnye-istorii-3d/"><meta name="theme-color" content="#10382e"><link rel="icon" href="data:,"><title>Ёлочные истории. Тайна мастерской</title>
 <style>
 body{margin:0;background:#12332c;color:#fff4db;font:16px Arial;overflow:hidden}canvas{touch-action:none;display:block}header,footer{position:fixed;left:0;right:0;text-align:center;pointer-events:none;z-index:2}header{top:0;padding:19px 0 42px;background:linear-gradient(#091c1deb,transparent)}footer{bottom:0;padding:45px 0 20px;background:linear-gradient(transparent,#071a1aef)}small{font-size:10px;letter-spacing:3px;color:#ffda98}h1{font:normal clamp(24px,4vw,36px) Georgia;margin:5px}button{pointer-events:auto;background:#102d29ee;border:1px solid #e6ca8b88;border-radius:30px;color:inherit;padding:12px 17px;font:inherit;cursor:pointer;margin:3px}button:hover,.on{background:#ffdfaa;color:#312419}p{font-size:13px;text-shadow:0 1px 5px black;margin:9px}aside{position:fixed;right:10px;top:42%;width:48px;z-index:3}aside button{width:44px;padding:8px;font-size:21px}dialog{background:#102d29;border:1px solid tan;padding:8px;text-align:center;border-radius:14px}dialog::backdrop{background:#040d10cc}img{display:block;max-height:76vh;max-width:88vw}dialog button{color:white}
 @media(max-width:620px){button{padding:11px 9px;margin:2px;font-size:14px}aside{right:3px}p{font-size:11px}}
@@ -23,6 +23,45 @@ body{margin:0;background:#12332c;color:#fff4db;font:16px Arial;overflow:hidden}c
 @media(max-width:820px){body.walk button,body.walk #nav button{font-size:14px}body.walk #nav button{padding:9px 7px}body.walk h1{max-width:72%;margin:auto}body.walk #hint{font-size:13px}body.walk #nav{max-width:370px}body.walk #pad{bottom:165px}}
 @media(max-height:520px){body.walk #pad{bottom:60px}body.walk #nav{max-width:none}}
 </style>
+<style id="land18">
+/* Leave the bottom row of shortcuts free, even when it wraps to two lines.
+   A tall contextual hint can still fit between the two side controls. */
+@media (orientation:landscape) and (max-height:520px) {
+ body.walk #sceneUI,body.atlas17 #sceneUI {
+  --rail18:calc(var(--base17,76px) + var(--bottom17,0px) + 10px);
+  --zoom18:clamp(38px,12.5vh,44px);
+ }
+ body.walk #sceneUI #pad {
+  left:calc(var(--left17,0px) + 13px);
+  bottom:min(var(--rail18),calc(100% - var(--top17,0px) - 145px));
+  transform:scale(.84);
+  transform-origin:bottom left;
+ }
+ body:is(.walk,.atlas17):not(.holding):not(.fuel):not(.opening10):not(.flight12) #sceneUI aside {
+  top:auto;
+  right:calc(var(--right17,0px) + 9px);
+  bottom:min(var(--rail18),calc(100% - var(--top17,0px) - 58px - 3 * var(--zoom18)));
+  width:auto;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+ }
+ body:is(.walk,.atlas17):not(.holding) #sceneUI aside button {
+  display:grid;
+  place-items:center;
+  box-sizing:border-box;
+  width:44px;
+  height:var(--zoom18);
+  margin:0;
+  padding:0;
+  font:21px/1 Arial,sans-serif;
+ }
+ body.walk.near8 #sceneUI #actions8 .note8 {
+  box-sizing:border-box;
+  max-width:calc(100% - 208px - var(--left17,0px) - var(--right17,0px));
+ }
+}
+</style>
 <img hidden id="miniRoom" style="display:none" alt="" src="data:image/webp;base64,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">
 <main id="loading"><section>
 <small id="eyebrow">✦ ТАЙНА МАСТЕРСКОЙ ✦</small>
@@ -44,8 +83,8 @@ var delivery=(function(){
  var root=location.pathname.split('/')[1]
  var repo=fixedRepo||(owner&&/^[\w.-]+$/.test(root)?owner[1]+'/'+root:'')
  var branch='main',preferred='',cache=Object.create(null)
- var checks={"three.min.js":"FwxnifQyF8lrMXD0tC+v4TXef3zUhJekIY+XV+4dSfo=","winter-mobile.js":"xFU5oyPzASU4VF8pPMIgRoo5+zadt7roMtjxKWEsgWo=","previews.json":"+PUl+Ot/y+68rjvNx/ZI1M1a3xrXfx+Iv0FBaV9nlaQ="}
- var sizes={"bark_brown_02.webp":300906,"cover.jpg":122814,"red_brick_03.webp":331062,"three.min.js":669884,"toy0.jpg":323044,"toy1.jpg":345975,"toy10.jpg":333961,"toy11.jpg":160012,"toy12.jpg":154126,"toy13.jpg":65990,"toy2.jpg":338411,"toy3.jpg":382287,"toy4.jpg":345045,"toy5.jpg":421212,"toy6.jpg":425051,"toy7.jpg":460842,"toy8.jpg":500468,"toy9.jpg":387674,"view0.webp":121898,"view1.webp":80726,"view2.webp":126700,"view3.webp":106830,"view4.webp":128330,"view5.webp":95956,"view6.webp":106336,"winter-mobile.js":761231,"wood_floor_deck.webp":231898,"wood_table_001.webp":142848,"previews.json":186358}
+ var checks={"three.min.js":"FwxnifQyF8lrMXD0tC+v4TXef3zUhJekIY+XV+4dSfo=","winter-turn.js":"9g4rAs96/c2Ri2MIJ6RZQmjN3+6h530nooWplUd40eE=","previews.json":"+PUl+Ot/y+68rjvNx/ZI1M1a3xrXfx+Iv0FBaV9nlaQ="}
+ var sizes={"bark_brown_02.webp":300906,"cover.jpg":122814,"red_brick_03.webp":331062,"three.min.js":669884,"toy0.jpg":323044,"toy1.jpg":345975,"toy10.jpg":333961,"toy11.jpg":160012,"toy12.jpg":154126,"toy13.jpg":65990,"toy2.jpg":338411,"toy3.jpg":382287,"toy4.jpg":345045,"toy5.jpg":421212,"toy6.jpg":425051,"toy7.jpg":460842,"toy8.jpg":500468,"toy9.jpg":387674,"view0.webp":121898,"view1.webp":80726,"view2.webp":126700,"view3.webp":106830,"view4.webp":128330,"view5.webp":95956,"view6.webp":106336,"winter-turn.js":762723,"wood_floor_deck.webp":231898,"wood_table_001.webp":142848,"previews.json":186358}
  var previews=null
  function routes(name){
   var sources=['./']
@@ -126,7 +165,7 @@ var delivery=(function(){
   function load(name){
    return download(name,function(){update(count,true)}).then(function(bytes){update(++count,false);return decode(bytes)})
   }
-  var scripts=Promise.all([load('three.min.js'),load('winter-mobile.js')])
+  var scripts=Promise.all([load('three.min.js'),load('winter-turn.js')])
   small().catch(function(){})
   return scripts.then(function(code){
    for(var i=0;i<code.length;i++){
@@ -280,9 +319,116 @@ var workshop=(function(){
   }
  },true)
  addEventListener('error',function(e){
-  if(!ready&&!failed&&(!e.filename||e.filename===location.href||/winter-mobile\.js|three\.min\.js/.test(e.filename)))fallback()
+  if(!ready&&!failed&&(!e.filename||e.filename===location.href||/winter-turn\.js|three\.min\.js/.test(e.filename)))fallback()
  })
  return {start:start,firstFrame:firstFrame,fail:fallback,failed:function(){return failed},playing:function(){return panel.hidden}}
 })()
-workshop.start()
+// Fit the game to an independent viewport. Browser hit testing maps touches, even
+// in the sandboxed apartment, into the rotated viewport's own coordinate system.
+function rotate18(home) {
+ const query = new URLSearchParams(location.search)
+ if (window !== parent && query.get('scene18')==='1') return false
+ const wide = query.get('wide')==='1'
+ const touch = navigator.maxTouchPoints>0 || matchMedia('(any-pointer:coarse)').matches
+ if (location.protocol==='file:' || (!touch && !wide && innerWidth>1024)) return false
+ const root=document.documentElement
+ const shell=document.createElement('main')
+ shell.id='shell18'
+ shell.innerHTML='<div id="view18"><iframe id="surface18" title="'+(home?'Тихая ночь':'Ёлочные истории')+'"></iframe>'+
+ '<div id="turn18"><button id="rotate18" type="button" aria-label="Повернуть экран" title="Повернуть экран"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="4.3" width="9" height="15.4" rx="1.7" transform="rotate(-35 12 12)"/><path d="M2 12a10 10 0 0 0 10 10m-3-3 3 3-3 1.4M22 12A10 10 0 0 0 12 2m3 3-3-3 3-1.4"/></svg></button>'+
+ '<button id="flip18" type="button" aria-label="Перевернуть на другой бок" title="Перевернуть на другой бок" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a9.5 9.5 0 0 1 17-2l1.5 2m0-5v5h-5M21 15a9.5 9.5 0 0 1-17 2l-1.5-2m0 5v-5h5"/></svg></button>'+
+ '<span id="tip18" role="status"></span></div></div>'
+ const $=n=>shell.querySelector('#'+n+'18')
+ const f=$('surface'),view=$('view'),turn=$('turn'),button=$('rotate'),flip=$('flip'),tip=$('tip')
+ const style=document.createElement('style')
+ style.textContent="html.rotator18,html.rotator18 body{width:100%;height:100%;margin:0;overflow:hidden;background:#082320;overscroll-behavior:none;touch-action:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}\n#shell18{position:fixed;inset:0;box-sizing:border-box;overflow:hidden;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);font:600 13px/1.1 -apple-system,system-ui,sans-serif}\n#view18{position:absolute;transform-origin:50% 50%;background:#092522;overflow:hidden;isolation:isolate}\n#surface18{display:block;position:absolute;inset:0;width:100%;height:100%;border:0;outline:0;margin:0;padding:0;max-width:100%;max-height:100%}\n#turn18{position:absolute;z-index:1;top:58px;left:8px;display:flex;align-items:center;gap:4px;pointer-events:none}\n#view18.house18 #turn18{top:42%}\n#view18.house18.tall18 #turn18{top:44%}\n#view18.low18.house18 #turn18{top:35%}\n#view18.editing18 #turn18{top:44%}\n#turn18 button{box-sizing:border-box;cursor:pointer;pointer-events:auto;color:#ffe9bb;display:grid;place-items:center;box-shadow:0 2px 6px #0002;width:44px;height:44px;padding:0;margin:0;border:1px solid #f1d89d85;border-radius:50%;background:#092722d9;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}\n#turn18 [hidden]{display:none}\n#turn18 button svg{display:block;width:23px;height:23px;stroke:currentColor;stroke-width:1.55;fill:none;stroke-linecap:round;stroke-linejoin:round}\n#turn18 button:active{color:#152f29;background:#ffe4ad}\n#turn18 button:focus-visible{outline:2px solid #ffde9a;outline-offset:1px}\n#turn18 #flip18{background:#ffdfaa;color:#162721}\n#turn18 #flip18 svg{width:19px;height:19px;stroke-width:1.8}\n#tip18{white-space:nowrap;pointer-events:none;font:500 12px/1.2 -apple-system,system-ui,sans-serif;letter-spacing:0;border-radius:20px;padding:7px 10px;background:#08231de8;color:#fff4db;box-shadow:0 3px 12px #0003}\n#turn18 #tip18:empty{display:none}\n#view18.tiny18 #turn18{top:52px}\n#view18.tiny18.house18 #turn18{top:34%}\n#view18.tiny18 #turn18 button{height:40px;width:40px}\n#view18.house18 #turn18 button:first-child{background:#141c2cda}\n@media (prefers-reduced-motion:no-preference){#turn18 button:active{transform:scale(.94)}}\n#view18 #turn18[hidden]{display:none}\n#view18.story18 #turn18{top:8px;left:auto;right:8px;flex-direction:row-reverse}\n#view18.story18.leftStory18 #turn18{top:18px;right:18px}\n#view18.story18:not(.leftStory18):not(.tall18) #turn18{flex-direction:column;right:4px}\n#view18.story18 #tip18{display:none}\n"
+ document.head.appendChild(style)
+ root.classList.add('rotator18')
+ document.body.replaceChildren(shell)
+ let degree=0, wasWide=null, last='', raf=0, hintTimer=0, settled=0, launched=false
+ function hint(label) {
+   clearTimeout(hintTimer)
+   tip.textContent=label
+   tip.hidden=!label
+   if(label)hintTimer=setTimeout(()=>{tip.hidden=true},5400)
+ }
+ function fit(){
+  raf=0
+  const vv=window.visualViewport
+  const zoomed=vv && Math.abs(vv.scale-1)>.03
+  if(zoomed && last)return
+  const dim=getComputedStyle(shell)
+  const inset=side=>parseFloat(dim.getPropertyValue('padding-'+side))||0
+  const l=inset('left'),t=inset('top'),b=inset('bottom'),r=inset('right')
+  const w=Math.round((!zoomed && vv?.width || innerWidth)-l-r),h=Math.round((!zoomed && vv?.height || innerHeight)-t-b)
+  if(w<100||h<100)return
+  const land=w>h
+  // Real system rotation takes over from the manual quarter-turn.
+  if(wasWide===null)degree=wide&&!land?90:0
+  else if(wasWide!==land){degree=0;hint('')}
+  wasWide=land
+  const key=[degree,w,h,l,t].join()
+  if(key===last)return
+  last=key
+  const x=degree?h:w, y=degree?w:h
+  Object.assign(view.style,{width:x+'px',height:y+'px',left:(l+w/2)+'px',top:(t+h/2)+'px',transform:'translate(-50%, -50%) rotate('+degree+'deg)'})
+  view.classList.toggle('tall18',x<y)
+  view.classList.toggle('low18',y<365)
+  view.classList.toggle('tiny18',y<310)
+  view.classList.toggle('leftStory18',x>=574&&x>1.08*y)
+  flip.hidden=!degree
+  button.setAttribute('aria-pressed',String(!!degree))
+  button.title=degree?'Вернуть автоповорот':'Повернуть экран'
+  button.setAttribute('aria-label',button.title)
+ }
+ const schedule=()=>{if(!raf)raf=requestAnimationFrame(fit)}
+ const orient=()=>{schedule();clearTimeout(settled);settled=setTimeout(schedule,320)}
+ addEventListener('resize',schedule,{passive:true})
+ addEventListener('pageshow',orient)
+ addEventListener('orientationchange',orient,{passive:true})
+ window.visualViewport?.addEventListener('resize',schedule,{passive:true})
+ if(window.ResizeObserver)new ResizeObserver(schedule).observe(root)
+ function manual(angle){
+  degree=angle
+  fit()
+  hint(degree?'Другой бок':'')
+  f.focus({preventScroll:true})
+ }
+ button.onclick=()=>manual(degree?0:wasWide?-90:90)
+ flip.onclick=()=>manual(-degree)
+ function track(){
+  // Move away from the top row of map and mission tools when in the apartment.
+  try{
+   const body=f.contentDocument?.body
+   if(!body)return
+   let state='story'
+   const place=()=>{
+    const apt=!!f.contentDocument.querySelector('#walk')||body.classList.contains('inside14')
+    if(!apt)state='story'
+    view.classList.toggle('house18',apt)
+    view.classList.toggle('story18',apt&&(body.dataset.state||state)==='story')
+    turn.hidden=!!f.contentDocument.querySelector('dialog[open]')||(apt&&state==='modal')
+    view.classList.toggle('editing18',body.classList.contains('holding'))
+   }
+   f.contentWindow.addEventListener('message',e=>{
+    if(e.source!==f.contentDocument.querySelector('#home14')?.contentWindow||typeof e.data!=='string'||!/^home18:(story|play|free|busy|modal)$/.test(e.data))return
+    state=e.data.slice(7)
+    place()
+   })
+   place()
+   const tracker=new MutationObserver(place)
+   tracker.observe(body,{attributes:true,attributeFilter:['class','data-state']})
+   tracker.observe(f.contentDocument.documentElement,{attributes:true,subtree:true,attributeFilter:['open']})
+   if(!launched){launched=true;hint(degree?'Другой бок':'Повернуть')}
+  }catch{}
+ }
+ f.addEventListener('load',track)
+ fit()
+ const params=new URLSearchParams('v=18&scene18=1')
+ if(query.get('lite')==='1')params.set('lite','1')
+ f.src=(home?'Silent-Night.html':'index.html')+'?'+params
+ return true
+}
+
+if(!rotate18(false))workshop.start()
 </script></html>
