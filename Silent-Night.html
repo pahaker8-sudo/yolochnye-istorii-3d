@@ -238,6 +238,189 @@ body[data-state=busy] #walk{cursor:default}
 @media(max-height:370px),(max-width:360px) and (max-height:590px){#letter16 .orn16{display:none}#greeting16{font-size:min(11.9vh,12vw)}#endButtons16{gap:4px}#credit16{margin:1.4vh 0 2vh}}
 @media(prefers-reduced-motion:reduce){#letter16,#title16{animation:none}}
 #openPlaces16{position:fixed;left:var(--edge);top:calc(var(--top) + 52px);font-size:13px;min-height:40px}
+</style>
+<style id="apartment17">
+:root{
+ --in17l:env(safe-area-inset-left,0px);--in17r:env(safe-area-inset-right,0px);
+ --in17t:env(safe-area-inset-top,0px);--in17b:env(safe-area-inset-bottom,0px);
+ --a17:96vw;--height17:94vh;--w17:100vw;--h17:100vh;
+ --l17:10px;--r17:10px;--t17:10px;--b17:10px;--cx17:50%;--cy17:50%;
+ -webkit-text-size-adjust:100%;text-size-adjust:100%
+}
+html,body{width:100%;max-width:100vw;overflow:hidden}
+body{contain:paint}
+#row17{display:contents}
+html:not(.apt17){--edge:var(--l17);--top:var(--t17);--bottom:var(--b17)}
+html:not(.apt17) #tools,html:not(.apt17) #hide,html:not(.apt17) #quiet15,html:not(.apt17) body #shutter{right:var(--r17)}
+html:not(.apt17) #alert15{max-width:min(580px,calc(var(--a17) - 516px))}
+html:not(.apt17) #tracker15,html:not(.apt17) #alert15,html:not(.apt17) #nav{left:var(--cx17)}
+#walk,#title16,#cinema16,#curtain16,#sparkles16{width:100%;max-width:100vw;height:min(100%,var(--h17));max-height:100vh}
+#story15,dialog,#stage16{max-height:var(--height17);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+#story15 button,#endButtons16 button,#restart16 button,#placesInside16 button{white-space:normal;min-width:0;line-height:1.18}
+#manual,#plan,#stage16{inset:var(--t17) var(--r17) var(--b17) var(--l17);max-width:var(--a17);margin:auto}
+#manual header,#plan header{position:sticky;top:0;background:#142139;z-index:1}
+#plan header{background:#292728}
+#story15 .options15{align-items:stretch}
+#stage16 .inner16 small,#stage16 h2{padding-right:32px}
+#stage16 .inner16 small{display:block}
+#bar16{top:var(--t17);right:var(--r17);max-width:var(--a17)}
+#progress16{bottom:var(--in17b)}
+#title16{padding:var(--in17t) var(--in17r) var(--in17b) var(--in17l)}
+#letter16{max-height:100%;overflow:auto;touch-action:pan-y;overscroll-behavior:contain}
+#letter16>*{flex-shrink:0}
+#sparkles16{pointer-events:none}
+#intro{padding:var(--t17) var(--r17) var(--b17) var(--l17)}
+#intro #msg{max-width:min(330px,100%)}
+body.clean #quiet15{display:none}
+.apt17{
+ --row17:42px;--gap17:7px;--nav17:57px;--joy17:clamp(84px,24vw,105px);
+ --row217:calc(var(--t17) + var(--row17) + var(--gap17));
+ --above17:calc(var(--b17) + var(--nav17) + 10px);
+ --joybase17:var(--above17);--track17:48px
+}
+.apt17.a17n{--row17:39px;--gap17:5px;--joy17:80px}
+.apt17.a17xs{--row17:37px;--gap17:4px;--joy17:74px}
+.apt17.a17short{--row17:37px;--gap17:5px;--joy17:76px;--nav17:50px;--track17:39px}
+.apt17.a17tiny{--row17:34px;--gap17:4px;--joy17:68px;--nav17:45px;--track17:37px}
+.apt17.a17icons{--nav17:46px}
+.apt17.a17row{--joybase17:var(--b17)}
+/* Top controls share one row, preserving the return link, map and audio. */
+.apt17 #row17{display:flex;align-items:center;gap:var(--gap17);position:fixed;z-index:1;left:var(--l17);top:var(--t17);width:var(--a17);pointer-events:none}
+.apt17 #row17 button{pointer-events:auto;font-size:13px;min-height:var(--row17);height:var(--row17);flex-shrink:0;gap:6px}
+.apt17 #row17 .pill{padding:0 12px}
+.apt17 #where,.apt17 #tools,.apt17 #leave14,.apt17 #openPlaces16{position:static}
+.apt17 #where{order:-1}
+.apt17 #tools{margin-left:auto;gap:var(--gap17)}
+.apt17 #tools .round,.apt17 #hide,.apt17 #halt15{width:var(--row17);min-height:var(--row17);height:var(--row17)}
+.apt17 #tools #sound15{display:flex}
+.apt17 #tools #full{display:none}
+.apt17.a17tour:not(.a17short) #tools #full{display:flex}
+.apt17:not(.a17tour) #row17 #run,.apt17.a17n #row17 #where,
+.apt17.a17one body[data-state=play] #row17 #where{padding:0;width:var(--row17)}
+.apt17:not(.a17tour) #row17 #run span,.apt17 #where svg:nth-of-type(2),.apt17.a17n #where #region,
+.apt17.a17one body[data-state=play] #where #region{display:none}
+.apt17:not(.a17n) #where #region{display:inline}
+.apt17 #row17 #run svg{width:14px}
+.apt17.a17n #row17 .pill{font-size:12px;padding:0 9px}
+.apt17.a17n.a17label #row17 #where{width:auto;padding-inline:9px}
+.apt17.a17n.a17label #row17 #where #region{display:inline}
+.apt17.a17n #row17 #openPlaces16 svg,.apt17.a17xs #row17 #leave14 svg,.apt17.a17xs #row17 #openPlaces16 svg{display:none}
+.apt17.a17mini #row17 #leave14,.apt17.a17mini #row17 #openPlaces16{font-size:0;gap:0;padding:0;width:var(--row17)}
+.apt17.a17mini #row17 #leave14 svg,.apt17.a17mini #row17 #openPlaces16 svg{display:block}
+.apt17 #tracker15{top:var(--row217);left:var(--cx17);min-height:var(--track17);gap:10px;padding:6px 15px;max-width:var(--a17);width:max-content}
+.apt17 #tracker15 svg{width:20px;height:20px}
+.apt17 #task15{min-width:0;white-space:normal}
+.apt17 #task15 b{font-size:13px}
+.apt17 #meter15{width:78px;padding-left:9px}
+.apt17 #alert15,.apt17 #hint{left:var(--cx17);width:max-content;font-size:13px;line-height:1.3;padding:8px 14px;max-width:min(400px,var(--a17))}
+.apt17 #alert15{top:calc(var(--row217) + var(--track17) + var(--gap17))}
+.apt17.a17one #tracker15{top:var(--t17);min-height:var(--row17)}
+.apt17.a17one #alert15{top:calc(var(--t17) + max(var(--row17),var(--track17)) + var(--gap17))}
+.apt17.a17short #alert15,.apt17.a17short #hint{font-size:12px;padding:6px 12px}
+.apt17.a17n #tracker15,.apt17.a17short #tracker15{padding:5px 11px;gap:8px}
+.apt17.a17n #tracker15 svg,.apt17.a17short #tracker15 svg,.apt17.a17short #task15 small{display:none}
+.apt17.a17xs #task15 b,.apt17.a17short #task15 b{font-size:12px}
+.apt17.a17xs #meter15,.apt17.a17short #meter15{width:66px;padding-left:7px;gap:3px}
+.apt17.a17xs #noise15,.apt17.a17short #noise15{font-size:11px}
+.apt17.a17one.a17short body[data-state=play] #row17 #leave14{font-size:12px;padding:0 9px}
+.apt17.a17one.a17short #tracker15{left:calc(var(--cx17) + 21px)}
+/* Separate thumb zones. Six room targets keep their names for screen readers. */
+.apt17 #nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));left:var(--cx17);bottom:var(--b17);height:var(--nav17);width:min(524px,var(--a17));max-width:none;padding:4px;border-radius:26px}
+.apt17 #nav button{flex-direction:column;justify-content:center;min-height:0;height:100%;min-width:0;font-size:clamp(10px,2.8vw,12px);padding:0;gap:2px;border-radius:21px}
+.apt17 #nav button svg{height:20px;width:20px}
+.apt17.a17row #nav{width:min(506px,calc(var(--a17) - 192px))}
+.apt17.a17icons #nav button{font-size:0;gap:0}
+.apt17.a17icons #nav button svg{height:22px;width:22px}
+.apt17 #stick{width:var(--joy17);height:var(--joy17);left:var(--l17);bottom:var(--joybase17)}
+.apt17 #cap{inset:28%}
+.apt17 #actions15{right:var(--r17);left:auto;transform:none;gap:7px;bottom:var(--above17);max-width:calc(var(--a17) - var(--joy17) - 10px)}
+.apt17 #action15{min-width:min(112px,70%);min-height:44px;padding:5px 16px;gap:6px;white-space:normal;line-height:1.18;font-size:14px}
+.apt17 #halt15{flex-shrink:0}
+.apt17 #shutter,.apt17 body[data-state=play] #shutter{right:var(--r17);top:var(--row217);min-height:var(--row17);padding:0 12px;gap:6px;font-size:12px}
+.apt17 body[data-state=play] #shutter{top:auto;bottom:calc(var(--above17) + 54px);max-width:calc(var(--a17) - var(--joy17) - 10px);white-space:normal;line-height:1.13}
+.apt17 #quiet15{right:calc(var(--r17) + var(--row17) + 8px);bottom:var(--above17);min-height:var(--row17);padding:0 14px;font-size:13px}
+.apt17 #hide{right:var(--r17);bottom:var(--above17)}
+.apt17 #hint{bottom:calc(var(--above17) + var(--joy17) + var(--gap17))}
+.apt17.a17n #action15,.apt17.a17short #action15{padding:5px 11px;gap:4px;font-size:13px}
+.apt17.a17n #action15 svg,.apt17.a17xs #shutter svg,.apt17.a17xs #quiet15 svg{display:none}
+.apt17.a17xs #action15{font-size:12px;padding-inline:8px}
+.apt17.a17short #action15{min-height:40px}
+.apt17.a17short #hint{top:var(--row217);bottom:auto}
+.apt17.a17short body:has(#shutter:not([hidden])) #hint{top:calc(var(--row217) + var(--row17) + var(--gap17))}
+.apt17.a17row #actions15{left:calc(var(--cx17) - 12px);right:auto;transform:translateX(-50%)}
+.apt17.a17row #hide{bottom:var(--b17)}
+.apt17.a17row #quiet15{right:var(--r17);min-height:var(--row17);padding:0 9px;font-size:12px}
+.apt17.a17row body[data-state=play] #shutter{bottom:var(--above17);max-width:min(24vw,170px);font-size:11px;padding:0 7px;gap:4px}
+.apt17.a17row body[data-state=play] #shutter svg{display:none}
+.apt17.a17tiny:not(.a17row) body[data-state=play] #shutter{bottom:auto;top:var(--row217);width:var(--row17);font-size:0;gap:0;padding:0}
+.apt17.a17tiny:not(.a17row) body[data-state=play] #shutter svg{display:block}
+.apt17.a17tiny:not(.a17row) #tracker15{left:var(--l17);transform:none;max-width:calc(var(--a17) - var(--row17) - 6px)}
+.apt17.a17tiny #alert15{font-size:11px;padding:4px 9px}
+.apt17.a17micro:not(.a17row) #stick{bottom:var(--b17);width:56px;height:56px}
+.apt17.a17micro:not(.a17row) #nav{width:calc(var(--a17) - 63px);left:auto;right:var(--r17);transform:none}
+.apt17.a17micro:not(.a17row) #nav button{font-size:0;gap:0}
+.apt17.a17micro #hint{font-size:11px;padding:4px 8px}
+.apt17.a17micro #action15{min-height:34px}
+/* Compact cards keep touch scrolling inside the overlay. */
+.apt17 #story15{left:var(--cx17);top:auto;bottom:var(--b17);transform:translateX(-50%);width:min(410px,var(--a17));padding:23px}
+.apt17 #story15 .sigil{display:none}
+.apt17 #story15 h1{font-size:32px;margin:9px 0 11px}
+.apt17 #story15 p{font-size:14px}
+.apt17 #story15 #rule15{margin:12px 0 17px;padding-top:12px}
+.apt17 #story15 .options15{margin-top:0}
+.apt17 #story15 .options15 button{padding:5px 11px;font-size:13px;gap:5px}
+.apt17 #story15 #watch16{margin:9px auto -5px}
+.apt17.a17n #story15,.apt17.a17short #story15{padding:16px}
+.apt17.a17n #story15 .options15 button{font-size:12px;padding:5px 9px}
+.apt17.a17n #begin15 svg{display:none}
+.apt17.a17short #story15 h1{font-size:26px;margin:6px 0 8px}
+.apt17.a17short #story15 p{font-size:13px;line-height:1.38}
+.apt17.a17short #story15 #rule15{display:flex;font-size:12px;line-height:1.32;margin:9px 0 11px;padding-top:8px}
+.apt17.a17short #story15 #watch16{min-height:32px;margin-top:3px}
+.apt17.a17short #story15 .options15 button{min-height:38px}
+.apt17.a17wide:not(.a17portrait) #story15{left:var(--l17);top:var(--cy17);bottom:auto;transform:translateY(-50%);width:min(445px,var(--a17))}
+.apt17.a17portrait #shade15{background:linear-gradient(0deg,#060e1eee,transparent 90%)}
+.apt17 #stage16 .inner16{padding:19px 13px 15px}
+.apt17 #stage16 .inner16 h2{font-size:26px;line-height:1.09;margin:10px 0 17px}
+.apt17 #stage16 #cancel16{top:10px;right:10px;width:37px;min-height:37px;height:37px}
+.apt17 #stage16 #placesInside16{gap:7px}
+.apt17 #stage16 #placesInside16 button{padding:6px 4px;gap:6px;font-size:13px}
+.apt17 #stage16 #restart16 button{padding:6px 8px;font-size:13px}
+.apt17 #stage16 #restart16 p,.apt17 #stage16 #notice16{font-size:14px;line-height:1.4}
+.apt17 #stage16 #restart16>div{display:grid;grid-template-columns:2fr 3fr;gap:6px}
+.apt17 #plan,.apt17 #manual{padding:16px}
+.apt17 #manual dl div{grid-template-columns:100px 1fr;gap:10px}
+.apt17.a17n #manual dl div{grid-template-columns:1fr;gap:4px}
+.apt17.a17short #stage16 #placesInside16 button{min-height:53px;flex-direction:row;font-size:12px}
+.apt17.a17short #stage16 #placesInside16 svg{width:21px;height:21px}
+.apt17.a17xs #stage16 #placesInside16 button{flex-direction:column;min-height:66px;font-size:12px}
+.apt17.a17mini #stage16 #placesInside16{grid-template-columns:1fr}
+.apt17.a17mini #stage16 #placesInside16 button{flex-direction:row;min-height:46px}
+.apt17.a17short #plan #map{max-height:none}
+.apt17.a17short #plan{width:min(316px,var(--a17))}
+@keyframes up16{from{opacity:0;transform:scale(.975)}to{opacity:1;transform:none}}
+/* Film controls and the greeting use the same safe rectangle as the HUD. */
+.apt17 #bar16{gap:6px}
+.apt17 #bar16 button{min-height:var(--row17);height:var(--row17)}
+.apt17 #bar16 .round{width:var(--row17)}
+.apt17 #bar16 #skip16{padding-inline:13px;font-size:12px}
+.apt17 #letter16{padding:6px 10px}
+.apt17.a17portrait #letter16{padding-bottom:clamp(10px,2.6vh,24px)}
+.apt17 #endButtons16 button{padding:5px 10px;gap:7px}
+.apt17.a17portrait #endButtons16{width:min(322px,100%);max-width:var(--a17)}
+.apt17.a17n #endButtons16 button{font-size:13px}
+.apt17.a17short:not(.a17portrait) #letter16{min-width:min(268px,58vw)}
+.apt17.a17short #credit16{margin:5px 0 10px}
+.apt17.a17short #greeting16{font-size:min(7vw,10vh);margin:4px 0}
+.apt17.a17short #endButtons16{gap:4px}
+.apt17.a17short #endButtons16 button{font-size:13px;min-height:37px;padding-block:4px}
+.apt17.a17short #endButtons16 #replay16{min-height:33px;font-size:12px}
+.apt17.a17tiny .orn16{display:none}
+.apt17.a17tiny #credit16{margin:4px 0 7px;font-size:9px}
+.apt17.a17n #skip16{white-space:normal}
+.apt17.a17mini #skip16 svg{display:none}
+.apt17 #stage16 #cancel16{border-radius:50%;background:#172a46}
+.apt17.a17tiny #greeting16{font-size:min(7vw,9.55vh);margin:2px 0}
 </style></head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
@@ -254,14 +437,14 @@ body[data-state=busy] #walk{cursor:default}
 <symbol id="i-view" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3.5"/></symbol>
 </defs></svg>
 <canvas id="walk" aria-label="Трёхмерная квартира"></canvas>
-<div id="hud"><button class="pill glass" id="openPlaces16" hidden><svg><use href="#map16icon"/></svg>Все места</button><button class="pill glass" id="leave14"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>На поляну</button>
+<div id="hud"><div id="row17"><button class="pill glass" id="openPlaces16" hidden><svg><use href="#map16icon"/></svg>Все места</button><button class="pill glass" id="leave14"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>На поляну</button>
 <button id="where" class="glass pill" title="Открыть план квартиры" aria-label="План квартиры"><svg><use href="#i-map"/></svg><span id="region">Вход</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
 <div id="tools"><button id="sound15" class="glass round" aria-label="Звуки"><svg><use href="#i-sound"/></svg></button>
 <button id="run" class="pill" aria-label="Начать экскурсию"><svg><use href="#i-start"/></svg><span>Экскурсия</span></button>
 <button id="help" class="glass round" title="Как гулять" aria-label="Как гулять"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14m0 3h.01"/></svg></button>
 <button id="full" class="glass round" title="На весь экран" aria-label="На весь экран"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
 </div>
-<button id="shutter" class="glass pill" hidden><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M12 3v18M9 11v2m6-2v2"/></svg><span>Закрыть перегородку</span></button>
+</div><button id="shutter" class="glass pill" hidden><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M12 3v18M9 11v2m6-2v2"/></svg><span>Закрыть перегородку</span></button>
 <div id="stick" aria-label="Джойстик для движения"><svg viewBox="0 0 100 100"><path d="M43 14l7-6 7 6M43 86l7 6 7-6M14 43l-6 7 6 7M86 43l6 7-6 7"/></svg><div id="cap"></div></div>
 <nav id="nav" class="glass" aria-label="Куда пойти"></nav>
 <div id="hint" class="glass"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg><span></span></div>
@@ -606,9 +789,41 @@ void main(){
  gl_FragColor=vec4(col,1.);}`});
 mesh(fx,new T.PlaneGeometry(2,2),film);
 let budget=mobile?1020000:1800000;
+// One measured rectangle for rendering, ray picking and the interface. In a
+// sandboxed iframe use its own client area, never access the outer document.
+const page17={w:0,h:0}
+function measure17(){
+ const doc=document.documentElement,v=window.visualViewport
+ const fit=v&&Math.abs(v.scale-1)<.01
+ const w=Math.max(1,Math.round(fit&&v.width?Math.min(doc.clientWidth||innerWidth,v.width):(doc.clientWidth||innerWidth)))
+ const h=Math.max(1,Math.round(fit&&v.height?Math.min(doc.clientHeight||innerHeight,v.height):(doc.clientHeight||innerHeight)))
+ const css=getComputedStyle(doc),safe=side=>Math.max(0,parseFloat(css.getPropertyValue('--in17'+side))||0)
+ const l=safe('l'),r=safe('r'),t=safe('t'),b=safe('b')
+ const key=[w,h,l,r,t,b].join(',')
+ if(page17.key===key)return false
+ Object.assign(page17,{w,h,key})
+ const sw=w-l-r,sh=h-t-b
+ const compact=sw<940||sh<520
+ const inset=compact?(sw<350?6:10):22
+ const edge=compact?(sh<430?5:10):20
+ const a=sw-2*inset, height=sh-2*edge, short=height<456, wide=a>=554
+ const inline=short&&a>=451,one=a>=685||(short&&wide)
+ const pad=compact?edge:22
+ const dims={w,h,a,height,l:l+inset,r:r+inset,t:t+edge,b:b+pad}
+ for(const [name,value] of Object.entries(dims))doc.style.setProperty('--'+name+'17',value+'px')
+ doc.style.setProperty('--cx17',(w+l-r)/2+'px')
+ doc.style.setProperty('--cy17',(h+t-b)/2+'px')
+ const flags={apt17:compact,a17one:one,a17n:a<403,a17label:a>=349,a17xs:a<304,a17mini:a<260,
+    a17tour:a>=568,a17short:short,a17tiny:height<325,a17micro:height<255,a17row:inline,
+    a17icons:inline?a<533:a<309,a17wide:wide,a17portrait:w<=h*1.08}
+ for(const [k,value] of Object.entries(flags))doc.classList.toggle(k,value)
+ return true
+}
+measure17()
+
 function resize(){
- let scale=Math.min(2,devicePixelRatio||1.0,Math.sqrt(budget/(innerWidth*innerHeight)));
- let w=Math.round(scale*innerWidth),h=Math.round(scale*innerHeight);R.setSize(w,h,false);C.aspect=innerWidth/innerHeight;C.fov=C.aspect>.96?65:clamp(65+(1/C.aspect-1)*19,68,88);
+ let scale=Math.min(2,devicePixelRatio||1.0,Math.sqrt(budget/(page17.w*page17.h)));
+ let w=Math.round(scale*page17.w),h=Math.round(scale*page17.h);R.setSize(w,h,false);C.aspect=page17.w/page17.h;C.fov=C.aspect>.96?65:clamp(Math.max(65+(1/C.aspect-1)*19,360/Math.PI*Math.atan(.50/C.aspect)),68,109);
  C.updateProjectionMatrix();film.uniforms.dim.value.set(w,h);buffer.setSize(w,h);
 }
 function draw(time=0,low=false){
@@ -4137,6 +4352,7 @@ function refresh(){
  }
  shutter.hidden=!nearBedroom()||tour;
  let action=wantOpen?'Закрыть перегородку':'Открыть перегородку';
+ if(shutter.getAttribute('aria-label')!==action)shutter.setAttribute('aria-label',action);
  if(shutter.querySelector('span').textContent!==action)shutter.querySelector('span').textContent=action;
 }
 function stopMoving(){
@@ -4439,7 +4655,7 @@ function mode15(value){
 function showStory15(kind){
  $('watch16').hidden=kind!=='intro'||!quest15.won
  const q=quest15
- clearInput();stopMoving();mode15('story');q.result=kind;q.action=null
+ $('story15').scrollTop=0;clearInput();stopMoving();mode15('story');q.result=kind;q.action=null
  const won=kind==='win',lost=kind==='lost'
  $('eyebrow15').textContent=won?'МИССИЯ ВЫПОЛНЕНА':lost?'МИССИЯ НЕ УДАЛАСЬ':'ЁЛОЧНЫЕ ИСТОРИИ  ·  ГЛАВА IV'
  $('storyTitle15').textContent=won?'Все крепко спят':lost?'Дед Мороз?!':'Тихая ночь'
@@ -6017,7 +6233,7 @@ function makeDoor14(field){
   }
  }
  function tick(t){
-  const aspect=lens.aspect=innerWidth/innerHeight
+  const aspect=lens.aspect=page17.w/page17.h
   const portrait=clamp((1.33-aspect)/.84,0,1)
   shot=t<start2?0:t<start3?1:2
   const at=t+18.2
@@ -6046,6 +6262,8 @@ function makeDoor14(field){
    aim.y+=1.04-2.27*s;aim.z-=1.31
    lens.fov=49-12*s+portrait*24
   }
+  // Keep the entire sleigh in frame on tall phones, including windowed mode.
+  if(aspect<.47&&shot!==1)lens.fov=Math.min(111,360/pi*Math.atan(Math.tan(lens.fov*pi/360)*.47/aspect))
   lens.lookAt(aim);lens.updateProjectionMatrix()
   clearing.position.y=shot===1?-31:0
   clearing.scale.setScalar(shot===1?2.45:1)
@@ -6058,7 +6276,7 @@ function makeDoor14(field){
   R.setRenderTarget(null);R.render(world,lens)
  }
  function postcard(t){
-  const aspect=lens.aspect=innerWidth/innerHeight
+  const aspect=lens.aspect=page17.w/page17.h
   const wide=aspect>1.08
   clearing.position.y=0;clearing.scale.setScalar(1);sky.rotation.set(0,0,0)
   lens.fov=wide?57:70
@@ -6066,7 +6284,7 @@ function makeDoor14(field){
   lens.lookAt(.68,wide?3.77:2.49,-13.02)
   lens.updateProjectionMatrix()
   lens.projectionMatrix.elements[8]=wide?.465:0
-  lens.projectionMatrix.elements[9]=wide?-.054:-.401
+  lens.projectionMatrix.elements[9]=wide?-.054:-clamp(.402+(680-page17.h)*.00061,.40,.692)
   lens.projectionMatrixInverse.copy(lens.projectionMatrix).invert()
   sky.position.copy(lens.position);sky.scale.setScalar(3.21)
   sky.material.uniforms.moon16.value.set(-.284,.53,-1).normalize()
@@ -6561,7 +6779,7 @@ function navigate16(msg){
   if(location.protocol==='file:')throw Error('offline')
   localStorage.setItem('winter-quiet-v1','1')
   sessionStorage.setItem('winter-landing-16',msg)
-  location.assign('./?v=16')
+  location.assign('./?v=17')
  }catch{
   const n=$('notice16');n.hidden=false
   n.textContent='Чтобы перейти в другие главы, открой игру на сайте и разреши сохранение прогресса в браузере.'
@@ -6662,7 +6880,7 @@ function frame16(dt){
  dirty=false
 }
 function wishes16(t){
- const can=$('sparkles16'),g=can.getContext('2d'),w=innerWidth,h=innerHeight
+ const can=$('sparkles16'),g=can.getContext('2d'),w=page17.w,h=page17.h
  const dpr=Math.min(devicePixelRatio,1.5)
  if(can.width!==Math.floor(w*dpr)||can.height!==Math.floor(h*dpr)){
   can.width=Math.floor(w*dpr);can.height=Math.floor(h*dpr)
@@ -6796,12 +7014,12 @@ function canvasMove(e){
  if(!pointer.drag&&hypot(dx,dy)<4)return;
  if(pointer.skip&&!pointer.drag&&quest15.mode==='play')stopMoving();
  pointer.drag=true;
- const k=clamp(2.84/Math.min(innerWidth,innerHeight),.0025,.0085);
+ const k=clamp(2.84/Math.min(page17.w,page17.h),.0025,.0085);
  person.yaw=pointer.yaw-dx*k;person.pitch=clamp(pointer.pitch-dy*k,-1.377,1.377);dirty=true
 }
 function tap(x,y){
  let p=person;updateCamera();C.updateMatrixWorld();
- let ray=new T.Raycaster();ray.setFromCamera({x:x/innerWidth*2-1,y:1-y/innerHeight*2},C);
+ let ray=new T.Raycaster();ray.setFromCamera({x:x/page17.w*2-1,y:1-y/page17.h*2},C);
  const r=ray.ray.direction;
  if(quest15.mode==='play'&&floor15.tap(ray)){quest15.near=null;refresh15();return}
  if(quest15.mode==='play'&&goal){stopMoving();refresh15();return}
@@ -6858,7 +7076,21 @@ addEventListener('keydown',e=>{
  }
 });
 addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',clearInput);
-addEventListener('resize',()=>{resize();dirty=true});
+
+let pending17=0
+function reframe17(){
+ pending17=0
+ if(!measure17())return
+ // A drag started before rotation must not continue with a new origin.
+ clearInput();$('pin').hidden=true;pinTime=0
+ resize();dirty=true;last=performance.now()
+}
+function queue17(){if(!pending17)pending17=requestAnimationFrame(reframe17)}
+addEventListener('resize',queue17)
+addEventListener('pageshow',queue17)
+addEventListener('orientationchange',()=>{clearInput();queue17();setTimeout(queue17,240)})
+window.visualViewport?.addEventListener('resize',queue17)
+
 shutter.onclick=togglePanel;run.onclick=()=>{let running=visit>=0||goal;stopMoving();if(!running)nextStop()};
 $('hide').onclick=()=>{
  let hide=document.body.classList.toggle('clean');
@@ -6869,7 +7101,7 @@ $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exi
 document.addEventListener('fullscreenchange',()=>{$('full').setAttribute('aria-label',$('full').title=document.fullscreenElement?'Выйти из полноэкранного режима':'На весь экран')});
 for(let [i,[name,icon]] of places.entries()){
  let b=document.createElement('button');b.innerHTML='<svg><use href="#i-'+icon+'"/></svg>'+name;
- b.onclick=()=>choose(i);b.title=name+' · '+(i+1);nav.appendChild(b)
+ b.setAttribute('aria-label',name);b.onclick=()=>choose(i);b.title=name+' · '+(i+1);nav.appendChild(b)
 }
 function drawMap(){
  const left=x=>Math.round(x*37+156),top=z=>Math.round(z*37+217);
